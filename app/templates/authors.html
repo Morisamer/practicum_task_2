@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Authors</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>Authors</h1>
+
+        <a href="/">Main page</a>
+
+        <table>
+
+            <tr>
+                <th>Author ID</th>
+                <th>Name</th>
+            </tr>
+
+            {% for author in authors %}
+
+            <tr>
+                <td>{{ author.author_id }}</td>
+                <td>{{ author.name }}</td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</body>
+</html>

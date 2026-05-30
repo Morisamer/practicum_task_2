@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Queries</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>Queries</h1>
+
+        <a href="/">Main page</a>
+
+        <hr>
+
+        <h2>
+            Запрос 1 — книги с рейтингом выше 4.5
+        </h2>
+
+        <p>
+            Выводит книги, их авторов и средний рейтинг.
+            Используются связанные таблицы Book, Author и BookAuthor.
+            Результаты отфильтрованы по рейтингу и отсортированы по убыванию рейтинга.
+        </p>
+
+        <table>
+
+            <tr>
+                <th>Book</th>
+                <th>Author</th>
+                <th>Rating</th>
+            </tr>
+
+            {% for row in query1 %}
+
+            <tr>
+                <td>{{ row.title }}</td>
+                <td>{{ row.name }}</td>
+                <td>{{ row.average_rating }}</td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+        <h2>
+            Запрос 2 — поиск пользовательских оценок, наиболее отличающихся от среднего рейтинга книги.
+        </h2>
+
+        <p>
+            Выводит название книги, оценку пользователя, средний рейтинг книги и величину отклонения. Используются таблицы Book и Rating.
+        </p>
+
+        <table>
+
+            <tr>
+                <th>Book</th>
+                <th>User rating</th>
+                <th>Average rating</th>
+                <th>Difference</th>
+            </tr>
+
+            {% for row in query2 %}
+
+            <tr>
+                <td>{{ row.title }}</td>
+                <td>{{ row.rating }}</td>
+                <td>{{ row.average_rating }}</td>
+                <td>{{ row.difference }}</td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+        <h2>
+            Запрос 3 — количество книг у каждого автора
+        </h2>
+
+        <p>
+            Выполняется группировка по авторам и подсчет количества книг.
+            Используются агрегатная функция COUNT и GROUP BY.
+        </p>
+
+        <table>
+
+            <tr>
+                <th>Author</th>
+                <th>Books count</th>
+            </tr>
+
+            {% for row in query3 %}
+
+            <tr>
+                <td>{{ row.name }}</td>
+                <td>{{ row.books_count }}</td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+        <h2>
+            Запрос 4 — авторы, у которых более 10 книг
+        </h2>
+
+        <p>
+            Выполняется группировка авторов с фильтрацией сгруппированных данных
+            через HAVING.
+        </p>
+
+        <table>
+
+            <tr>
+                <th>Author</th>
+                <th>Books count</th>
+            </tr>
+
+            {% for row in query4 %}
+
+            <tr>
+                <td>{{ row.name }}</td>
+                <td>{{ row.books_count }}</td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+        <h2>
+            Запрос 5 — книги с рейтингом выше среднего
+        </h2>
+
+        <p>
+            Используется вложенный запрос для вычисления среднего рейтинга
+            всех книг. Выводятся книги, рейтинг которых выше среднего значения.
+        </p>
+
+        <table>
+
+            <tr>
+                <th>Book</th>
+                <th>Average rating</th>
+            </tr>
+
+            {% for row in query5 %}
+
+            <tr>
+                <td>{{ row.title }}</td>
+                <td>{{ row.average_rating }}</td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</body>
+</html>
